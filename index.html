@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>電卓</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #222;
+      font-family: sans-serif;
+    }
+    .calc {
+      background: #333;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      width: 260px;
+    }
+    #display {
+      width: 100%;
+      height: 50px;
+      font-size: 28px;
+      text-align: right;
+      margin-bottom: 15px;
+      padding: 5px 10px;
+      box-sizing: border-box;
+      border: none;
+      border-radius: 6px;
+      background: #eee;
+      color: #111;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    button {
+      height: 50px;
+      font-size: 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #555;
+      color: #fff;
+    }
+    button:hover { opacity: 0.85; }
+    .btn-eq { background: #ff9500; }
+    .btn-clear { background: #d9534f; }
+  </style>
+</head>
+<body>
+  <div class="calc">
+    <input type="text" id="display" readonly>
+    <div class="grid" id="grid"></div>
+  </div>
+  <script>
+    // ▼ ここにポート3000で開いた仮想ChromeのURLを貼り付けます
+    const SECRET_URL = "https://github.dev";
+
+    const display = document.getElementById("display");
+    const grid = document.getElementById("grid");
+    const buttons = [
+      "7", "8", "9", "/",
+      "4", "5", "6", "*",
+      "1", "2", "3", "-",
+      "C", "0", "=", "+"
+    ];
+
+    buttons.forEach(text => {
+      const btn = document.createElement("button");
+      btn.textContent = text;
+      if (text === "=") btn.className = "btn-eq";
+      if (text === "C") btn.className = "btn-clear";
+
+      btn.onclick = () => {
+        if (text === "C") {
+          display.value = "";
+        } else if (text === "=") {
+          if (display.value === "0831") {
+            display.value = "UNLOCKED!";
+            window.open(SECRET_URL, "_blank");
+          } else {
+            try {
+              display.value = eval(display.value);
+            } catch {
+              display.value = "Error";
+            }
+          }
+        } else {
+          display.value += text;
+        }
+      };
+      grid.appendChild(btn);
+    });
+  </script>
+</body>
+</html>
