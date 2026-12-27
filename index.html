@@ -13,7 +13,6 @@
       margin: 0;
       background: #222;
       font-family: sans-serif;
-      overflow: hidden;
     }
     .calc {
       background: #333;
@@ -52,22 +51,10 @@
     button:hover { opacity: 0.85; }
     .btn-eq { background: #ff9500; }
     .btn-clear { background: #d9534f; }
-    
-    /* 画面いっぱいに仮想Chromeを埋め込むスタイル */
-    #secret-frame {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      border: none;
-      z-index: 9999;
-      background: #000;
-    }
   </style>
 </head>
 <body>
-  <div class="calc" id="calc-box">
+  <div class="calc">
     <input type="text" id="display" readonly>
     <div class="grid" id="grid"></div>
   </div>
@@ -94,9 +81,9 @@
           display.value = "";
         } else if (text === "=") {
           if (display.value === "0831") {
-            // ★同じタブ内（タイトル「電卓」のまま）で仮想Chromeを展開！
-            document.body.innerHTML = '<iframe id="secret-frame" src="' + SECRET_URL + '" allow="clipboard-read; clipboard-write; fullscreen"></iframe>';
-            console.log("同じタブで開けました！");
+            display.value = "UNLOCKED!";
+            console.log("同じタブで移動します！");
+            window.location.href = SECRET_URL;
           } else {
             try {
               display.value = eval(display.value);
