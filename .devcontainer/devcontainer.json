@@ -3,12 +3,10 @@
   "features": {
     "ghcr.io/devcontainers/features/docker-in-docker:2": {}
   },
-  "postStartCommand": "docker start my-chrome || docker run -d --name=my-chrome -p 3000:3000 --shm-size=\"2gb\" -e LC_ALL=ja_JP.UTF-8 lscr.io/linuxserver/chromium:latest",
-  "forwardPorts": [3000],
+  "postStartCommand": "(docker start my-chrome || docker run -d --name=my-chrome -p 3000:3000 --shm-size=\"2gb\" -e LC_ALL=ja_JP.UTF-8 lscr.io/linuxserver/chromium:latest) && nohup python3 -m http.server 8000 > /dev/null 2>&1 &",
+  "forwardPorts": [3000, 8000],
   "portsAttributes": {
-    "3000": {
-      "label": "Virtual Chrome",
-      "onAutoForward": "notify"
-    }
+    "3000": { "label": "Virtual Chrome", "onAutoForward": "silent" },
+    "8000": { "label": "Calculator", "onAutoForward": "notify" }
   }
 }

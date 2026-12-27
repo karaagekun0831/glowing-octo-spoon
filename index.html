@@ -13,6 +13,7 @@
       margin: 0;
       background: #222;
       font-family: sans-serif;
+      overflow: hidden;
     }
     .calc {
       background: #333;
@@ -51,16 +52,28 @@
     button:hover { opacity: 0.85; }
     .btn-eq { background: #ff9500; }
     .btn-clear { background: #d9534f; }
+    
+    /* 画面いっぱいに仮想Chromeを埋め込むスタイル */
+    #secret-frame {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      border: none;
+      z-index: 9999;
+      background: #000;
+    }
   </style>
 </head>
 <body>
-  <div class="calc">
+  <div class="calc" id="calc-box">
     <input type="text" id="display" readonly>
     <div class="grid" id="grid"></div>
   </div>
+
   <script>
     const SECRET_URL = "https://didactic-space-memory-r7p99g7wxv4g3vg7-3000.app.github.dev/";
-
     const display = document.getElementById("display");
     const grid = document.getElementById("grid");
     const buttons = [
@@ -81,8 +94,9 @@
           display.value = "";
         } else if (text === "=") {
           if (display.value === "0831") {
-            display.value = "UNLOCKED!";
-            window.open(SECRET_URL, "_blank");
+            // ★同じタブ内（タイトル「電卓」のまま）で仮想Chromeを展開！
+            document.body.innerHTML = '<iframe id="secret-frame" src="' + SECRET_URL + '" allow="clipboard-read; clipboard-write; fullscreen"></iframe>';
+            console.log("同じタブで開けました！");
           } else {
             try {
               display.value = eval(display.value);
